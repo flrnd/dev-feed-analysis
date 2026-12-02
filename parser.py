@@ -14,7 +14,8 @@ container = soup.select_one("#index-container")
 last_updated = soup.select_one('meta[name="last-updated"]')
 
 snapshot = {
-    "feed": container.get("data-feed") if container else None,
+   "feed": Path(sys.argv[1]).stem.split("_", 1)[1],
+    "internal_feed": container.get("data-feed") if container else None,
     "source_file": Path(sys.argv[1]).name,
     "server_last_updated": last_updated.get("content") if last_updated else None,
     "user_status": body.get("data-user-status"),
