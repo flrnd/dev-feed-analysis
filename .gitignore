@@ -1,0 +1,5 @@
+data/
+authors.txt
+.venv/
+__pycache__/
+*.tmp
